@@ -7,7 +7,7 @@ export const site = {
     'Mapeio o processo e depois automatizo, com Python, testes e travas no que não pode falhar. Projetos num almoxarifado público, numa distribuidora veterinária e com dados públicos.',
   email: 'jm_zr@icloud.com',
   github: 'https://github.com/joaorighetto',
-  curriculo: { href: '/curriculo-joao-marcos-righetto.pdf', rotulo: 'Baixar currículo (PDF, 89 KB)' },
+  curriculo: { href: '/curriculo-joao-marcos-righetto.pdf', rotulo: 'Baixar currículo (PDF, 66 KB)' },
 };
 
 export const hero = {
