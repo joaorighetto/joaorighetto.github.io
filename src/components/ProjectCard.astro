@@ -1,10 +1,11 @@
 ---
-// ProjectCard: mídia, categoria, título (link principal para a página), resumo, como foi conferido, tags e links.
+// ProjectCard: a mesma estrutura em todos os cards. Mídia (com o status por cima, quando houver), categoria,
+// título (link principal, esticado sobre o card inteiro), resumo, bloco de conferência, até 3 tags e links.
+// Projeto com selo: o bloco diz com que fonte oficial foi conferido; sem selo, diz como foi testado.
 import type { CollectionEntry } from 'astro:content';
 import Button from './Button.astro';
 import Icon from './Icon.astro';
 import MediaFrame from './MediaFrame.astro';
-import VerifiedSeal from './VerifiedSeal.astro';
 
 interface Props {
   projeto: CollectionEntry<'projetos'>;
@@ -15,28 +16,30 @@ interface Props {
 const { projeto, hidden = false } = Astro.props;
 const p = projeto.data;
 const href = `/projetos/${projeto.id}/`;
+// O texto vem escrito para seguir "Como foi conferido:"; aqui ele abre o parágrafo.
+const verificacao = p.verification.charAt(0).toUpperCase() + p.verification.slice(1);
 ---
 <article class="pf-card" data-categoria={p.category} hidden={hidden}>
   <MediaFrame kind={p.media.kind} src={p.media.src} alt={p.media.alt} />
+  {p.status && <span class="pf-card__status">{p.status}</span>}
   <div class="pf-card__body">
-    <div class="flex flex-wrap items-center justify-between gap-2">
-      <span class="pf-label">{p.category}</span>
-      {p.seal && <VerifiedSeal variant="compact" />}
-      {p.status && <span class="pf-label text-ink-muted">{p.status}</span>}
-    </div>
+    <span class="pf-label">{p.category}</span>
     <h3 class="pf-h3 pf-card__title"><a href={href}>{p.title}</a></h3>
     <p class="pf-card__summary">{p.summary}</p>
-    <p class="pf-card__check">
-      <Icon name="check" size="sm" />
-      <span><b>Como foi conferido:</b> {p.verification}</span>
-    </p>
+    <div class:list={['pf-card__check', p.seal && 'pf-card__check--oficial']}>
+      <p class="pf-card__check-head">
+        <span class="pf-card__check-icon"><Icon name="check" size="sm" /></span>
+        {p.seal ? <span>Conferido com a fonte oficial: {p.seal.source}</span> : <span>Como foi testado</span>}
+      </p>
+      <p>{verificacao}</p>
+    </div>
     <hr class="pf-divider" />
-    <ul class="pf-tags" aria-label="Tecnologias">{p.tags.map((t) => <li>{t}</li>)}</ul>
-    {(p.links.code || p.links.demo) && (
-      <div class="pf-card__links">
+    <ul class="pf-tags" aria-label="Tecnologias">{p.tags.slice(0, 3).map((t) => <li>{t}</li>)}</ul>
+    <div class="pf-card__links">
         {p.links.code && <Button variant="link" href={p.links.code} icon="codigo">Código<span class="sr-only"> de {p.title}</span></Button>}
         {p.links.demo && <Button variant="link" href={p.links.demo} icon="externo" iconAfter>Demonstração<span class="sr-only"> de {p.title}</span></Button>}
-      </div>
-    )}
+        {/* sem código nem demonstração públicos: o rodapé mantém a mesma altura dos outros cards */}
+        {!p.links.code && !p.links.demo && <Button variant="link" href={href} icon="seta" iconAfter tabindex="-1" aria-hidden="true">Ver projeto</Button>}
+    </div>
   </div>
 </article>

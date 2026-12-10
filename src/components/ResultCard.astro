@@ -1,17 +1,20 @@
 ---
 // ResultCard: o título é o próprio resultado, com o número em accent. Só números reais.
+// O card inteiro leva à página do projeto, onde está descrito como o número foi conferido.
 interface Props {
   label: string;
   number: string;
   text: string;
   context: string;
+  href: string;
 }
 
-const { label, number, text, context } = Astro.props;
+const { label, number, text, context, href } = Astro.props;
 ---
 <article class="pf-result">
   <span class="pf-label">{label}</span>
   <h3 class="pf-h3-result"><span class="pf-result__num">{number}</span> {text}</h3>
   <hr class="pf-divider" />
   <p class="pf-result__ctx">{context}</p>
+  <a class="pf-result__link" href={href}>Ver como foi conferido<span aria-hidden="true"> →</span></a>
 </article>

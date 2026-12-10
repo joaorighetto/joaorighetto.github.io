@@ -11,24 +11,18 @@ export const site = {
 };
 
 export const hero = {
-  overline: 'Arquiteto de soluções · processos, automação e IA',
   title: 'Primeiro o processo. <mark class="pf-mark">Depois a automação.</mark>',
-  lead: 'Trabalhei em obra no Reino Unido, hoje chefio um almoxarifado público e escrevo os sistemas que ele usa. Começo pelo processo: quem pede, quem confere, onde o erro aparece. Depois automatizo, com testes e proteções nos pontos em que um erro custa caro.',
+  lead: 'Começo pelo trabalho como ele é feito: quem pede, quem confere, onde o erro aparece. Depois automatizo, com testes e proteções onde um erro custa caro.',
+  trajeto: ['Cinco anos em obras no Reino Unido', 'Chefe de almoxarifado público', 'O sistema que a equipe usa todo dia'],
 };
-
-export const ferramentas = [
-  'Python', 'Django', 'PostgreSQL', 'Playwright', 'HTMX', 'n8n',
-  'API do Claude', 'WhatsApp Cloud API', 'MapLibre', 'pytest', 'Docker', 'QGIS',
-];
 
 export const secoes = {
   projetos: {
-    label: 'Projetos',
-    title: 'Processos diferentes, <span class="pf-hl">o mesmo método</span>',
+    title: 'Processos diferentes, o mesmo método',
   },
-  resultados: { label: 'Resultados', title: 'Números que você pode <span class="pf-hl">conferir</span>' },
-  metodo: { label: 'Método', title: 'Mapear, automatizar e <span class="pf-hl">proteger o que é crítico</span>' },
-  sobre: { label: 'Sobre', title: 'Da obra ao almoxarifado, <span class="pf-hl">e ao código</span>' },
+  resultados: { title: 'Números que você pode conferir' },
+  metodo: { title: 'Mapear, automatizar e proteger o que é crítico' },
+  sobre: { title: 'Da obra ao almoxarifado, e ao código' },
 };
 
 export const passos: [{ title: string; text: string }, { title: string; text: string }, { title: string; text: string }] = [
@@ -50,6 +44,6 @@ export const sobre = {
 };
 
 export const contato = {
-  title: 'Tem um processo que você <span class="pf-hl">quer melhorar</span>?',
-  text: 'Me conte como ele funciona hoje, passo a passo. Respondo por e-mail.',
+  title: 'Tem um processo que você quer melhorar?',
+  text: 'Me conte como ele funciona hoje, passo a passo. Respondo por e‑mail.',
 };

@@ -1,33 +1,34 @@
 # Cards de resultado (ResultCard). Só números reais, que o leitor confere na página do projeto indicado.
+# Escritos para quem não é da área: o resultado em palavras simples, o detalhe na linha de contexto.
 # A grade acompanha a quantidade: 1, 2, 3 (3 colunas) ou 4 (2×2). order define a sequência.
 - id: lotes-central-almoxarifado
   order: 1
-  label: ERP · Almoxarifado
+  label: Almoxarifado público
   number: "340"
-  text: lotes lançados pelo robô e conferidos no relatório oficial do ERP
-  context: Todos comprovados, entre 06/11 e 04/12/2026.
+  text: envios do robô ao sistema oficial da autarquia, todos conferidos depois
+  context: Cada envio comparado com o relatório oficial, entre 06/11 e 04/12/2026.
   project: central-almoxarifado
 
 - id: verificacoes-pedidos-whatsapp
   order: 2
-  label: IA · WhatsApp
+  label: Pedidos pelo WhatsApp
   number: "406"
-  text: verificações automáticas das regras de preço, aceite e envio
-  context: 18 suítes, rodadas em 10/12/2026 com dados fictícios.
+  text: testes automáticos verificando que a IA não muda preço nem fecha pedido sozinha
+  context: Todos passando em 10/12/2026, com dados fictícios.
   project: pedidos-whatsapp-ia
 
 - id: obras-fnde-relocalizadas
   order: 3
-  label: Dados públicos · Obras
+  label: Obras federais
   number: "1.227"
-  text: obras que a fonte punha no centro de Curitiba, levadas ao município do nome
-  context: Contagem no banco do Fiscal de Obras em 10/12/2026.
+  text: obras que a fonte oficial punha no lugar errado do mapa, levadas ao município certo
+  context: Escolas e creches que apareciam todas no centro de Curitiba. Contagem de 10/12/2026.
   project: fiscal-de-obras
 
 - id: boletins-conferidos
   order: 4
-  label: Eleições · TSE
+  label: Eleições 2026
   number: "187"
-  text: boletins de urna conferidos byte a byte
-  context: Cada arquivo comparado com o do servidor oficial.
+  text: boletins de urna baixados do TSE e conferidos um a um com o original
+  context: Os totais batem com o resultado oficial do município.
   project: boletins-urna-pirassununga-2026

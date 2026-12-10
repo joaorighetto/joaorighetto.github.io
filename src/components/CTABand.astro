@@ -1,23 +1,22 @@
 ---
-// CTABand: bloco final escuro com o e-mail por extenso e copiável e o link do GitHub. Um por página.
+// CTABand: bloco final escuro com o e-mail por extenso e copiável, o link do GitHub e o currículo. Um por página.
 import Button from './Button.astro';
 import Icon from './Icon.astro';
-import VerifiedSeal from './VerifiedSeal.astro';
 
 interface Props {
-  /** HTML do título, com a expressão final em <span class="pf-hl">. */
+  /** HTML do título, sem destaque de cor. */
   title: string;
   text: string;
   email: string;
   github: string;
+  curriculo?: { href: string; rotulo: string };
 }
 
-const { title, text, email, github } = Astro.props;
+const { title, text, email, github, curriculo } = Astro.props;
 const githubCurto = github.replace(/^https?:\/\//, '');
 ---
 <section class="pf-band pf-cta" id="contato" aria-labelledby="contato-titulo">
   <div class="pf-wrap pf-cta__inner">
-    <span class="pf-overline">Contato</span>
     <h2 class="pf-h2" id="contato-titulo" set:html={title} />
     <p>{text}</p>
     <div class="pf-contact">
@@ -32,7 +31,7 @@ const githubCurto = github.replace(/^https?:\/\//, '');
         <Icon name="externo" size="sm" />
       </div>
     </div>
-    <VerifiedSeal variant="band" />
+    {curriculo && <Button variant="band" href={curriculo.href} icon="download" download>{curriculo.rotulo}</Button>}
     <span class="text-small text-band-muted" role="status" data-copy-status></span>
   </div>
 </section>
