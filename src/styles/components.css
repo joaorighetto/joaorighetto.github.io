@@ -287,6 +287,8 @@ a.pf-seal:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 
 /* ---------- complementos do site (só tokens, sem valores novos) ---------- */
 /* âncoras abaixo da barra fixa (Navbar/README) */
 section[id], .pf-prose h2[id] { scroll-margin-top: calc(var(--nav-height) + var(--space-4)); }
+/* rolagem suave nos links internos ("Ver projetos", menu); desligada com movimento reduzido */
+html { scroll-behavior: smooth; }
 /* foto recortada sobre fundo branco */
 .pf-about__photo > img { background: #fff; object-position: top center; }
 /* hífen opcional (&shy;) do título só no celular estreito, onde a palavra longa não cabe em 44 px */
