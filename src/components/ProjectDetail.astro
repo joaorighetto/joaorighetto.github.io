@@ -6,6 +6,7 @@ import Button from './Button.astro';
 import EmbedFrame from './EmbedFrame.astro';
 import MediaFrame from './MediaFrame.astro';
 import VerifiedSeal from './VerifiedSeal.astro';
+import VideoFrame from './VideoFrame.astro';
 
 interface Props { projeto: CollectionEntry<'projetos'> }
 
@@ -19,12 +20,14 @@ const p = projeto.data;
       <span class="pf-label">{p.category}{p.status && <span class="text-ink-muted"> · {p.status}</span>}</span>
       <h1 class="pf-h2 detalhe-titulo">{p.title}</h1>
       <p class="pf-lead">{p.lead}</p>
-      {p.seal && <div class="justify-self-start"><VerifiedSeal label={p.seal.label} source={p.seal.source} href="#como-conferi" /></div>}
+      {p.seal && <div class="justify-self-start"><VerifiedSeal label={p.seal.label} source={p.seal.source} href={`#${p.seal.anchor}`} /></div>}
     </header>
 
     {/* Na página só entra material real; o esquema de espera fica restrito ao card. */}
     {p.embed ? (
       <div class="mt-8"><EmbedFrame {...p.embed} /></div>
+    ) : p.video && p.media.src ? (
+      <VideoFrame {...p.video} poster={p.media.src} />
     ) : p.media.src && (
       <MediaFrame kind={p.media.kind} src={p.media.src} alt={p.media.alt} class="pf-media--detalhe mt-8 rounded-lg border border-line" eager />
     )}

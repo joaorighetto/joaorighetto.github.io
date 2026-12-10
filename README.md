@@ -38,6 +38,7 @@ status: Em desenvolvimento                    # opcional: só se ainda não esti
 seal:                                         # opcional: só com fonte oficial externa
   label: 187 boletins conferidos byte a byte
   source: TSE
+  anchor: como-conferi                        # opcional: id do bloco "##" para onde o selo leva (padrão: como-conferi)
 limits:                                       # obrigatório quando há selo
   title: O que esta conferência não garante
   items:
@@ -55,6 +56,11 @@ media:
   kind: map                                   # map · diagram · table · capture
   src: mapa-curitiba/mapa.png                 # opcional, em src/assets/projetos/
   alt: A conclusão que a imagem mostra, não a aparência dela.
+video:                                        # opcional: vídeo no topo da página, com media.src (imagem) como pôster
+  src: /projetos/mapa-curitiba/video.mp4      # em public/
+  size: MP4, 1,8 MB                           # aparece no link "Baixar o vídeo"
+  captions: /projetos/mapa-curitiba/video.vtt # legendas WebVTT, em public/
+  description: O que o vídeo mostra, em texto, para quem não vai assistir.
 embed:                                        # opcional: mapa ou painel interativo na página
   kind: Mapa interativo                       # Mapa interativo · Painel
   title: Votos por bairro em Curitiba
@@ -85,7 +91,10 @@ A ferramenta, a fonte e onde está o registro da conferência.
 ```
 
 4. Mídia: coloque o arquivo em `src/assets/projetos/<endereco>/`. SVG entra no HTML e acompanha o tema claro/escuro (use `var(--accent)`, `var(--line-strong)` etc. nas cores). PNG, JPG e WebP são otimizados no build. Sem `src`, aparece um esquema de linha do tipo escolhido, sem dados.
-5. Rode `npm run build` e confira a página em `npm run preview`.
+5. Vídeo: o MP4 (H.264, `-movflags +faststart`) e as legendas `.vtt` ficam em `public/projetos/<endereco>/`; o pôster é a imagem de `media.src`, que também vira a prévia do link (1200×630) e a imagem do card.
+6. Rode `npm run build` e confira a página em `npm run preview`.
+
+Mudou o endereço de um projeto? Acrescente o antigo em `redirects` no `astro.config.mjs`: o build gera uma página que leva ao novo.
 
 Para usar componentes dentro do texto (por exemplo, mais de um mapa), use `.mdx` em vez de `.md`.
 
@@ -99,7 +108,8 @@ Para usar componentes dentro do texto (por exemplo, mais de um mapa), use `.mdx`
 | Categorias do filtro | `src/data/categorias.ts` |
 | Foto | `src/assets/foto.png` |
 | Currículo | `public/curriculo-joao-marcos-righetto.pdf` (atualize o tamanho em `src/data/site.ts`) |
-| Imagem de compartilhamento | `npm run og` gera `public/og.png` a partir de `scripts/og/og.html` |
+| Imagem de compartilhamento | `npm run og` gera `public/og.png` a partir de `scripts/og/og.html`; páginas de projeto com imagem em `media.src` usam a própria |
+| Sitemap | `@astrojs/sitemap` gera `sitemap-index.xml` no build (sem as páginas de categoria, o 404 e os redirecionamentos); o `public/robots.txt` aponta para ele |
 
 ## Design System
 
