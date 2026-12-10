@@ -138,6 +138,8 @@ body { margin: 0; font-family: var(--font-text); font-size: 16px; line-height: 2
 .pf-seal--band .pf-seal__icon { background: var(--band-accent); color: var(--band-bg); }
 .pf-seal--band .pf-seal__src { color: var(--band-muted); }
 a.pf-seal { text-decoration: none; }
+/* Em tela estreita o selo quebra linha: com nowrap, rótulo e fonte longos alargavam a página. */
+@media (max-width: 480px) { .pf-seal:not(.pf-seal--compact) { white-space: normal; padding-block: 4px; flex-wrap: wrap; } .pf-seal__icon { flex: none; } }
 a.pf-seal:hover .pf-seal__label { text-decoration: underline; text-underline-offset: 3px; }
 a.pf-seal:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 
@@ -285,8 +287,8 @@ a.pf-seal:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 
 /* ---------- complementos do site (só tokens, sem valores novos) ---------- */
 /* âncoras abaixo da barra fixa (Navbar/README) */
 section[id], .pf-prose h2[id] { scroll-margin-top: calc(var(--nav-height) + var(--space-4)); }
-/* foto recortada sobre fundo neutro (About/README: "fundo neutro") */
-.pf-about__photo > img { background: var(--bg-alt); object-position: top center; }
+/* foto recortada sobre fundo branco */
+.pf-about__photo > img { background: #fff; object-position: top center; }
 /* hífen opcional (&shy;) do título só no celular estreito, onde a palavra longa não cabe em 44 px */
 @media (min-width: 480px) { .pf-hero .pf-display { hyphens: none; } }
 /* página de projeto: mídia na proporção natural (MediaFrame/README); diagrama sem ampliar além do legível */

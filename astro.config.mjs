@@ -12,8 +12,6 @@ export default defineConfig({
   // Endereço antigo do projeto: página estática com meta refresh e canonical para o novo.
   redirects: {
     '/projetos/integracao-scpi-planilhas': '/projetos/central-almoxarifado/',
-    // A categoria Automação ficou sem projeto quando a página acima virou Sistemas.
-    '/categoria/automacao': '/',
   },
   integrations: [
     mdx(),

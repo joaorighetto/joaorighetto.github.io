@@ -2,57 +2,54 @@
 export const site = {
   nome: 'João Marcos',
   nomeCompleto: 'João Marcos Zuñeda Righetto',
-  papel: 'Python, automação e dados públicos',
+  papel: 'Arquiteto de soluções: processos, automação e IA',
   descricao:
-    'Desenvolvedor Python: dados públicos coletados automaticamente e conferidos com a fonte oficial. Coletas, automações e sistemas que entregam dado verificado em formato útil.',
+    'Mapeio o processo e depois automatizo, com Python, testes e travas no que não pode falhar. Projetos num almoxarifado público, numa distribuidora veterinária e com dados públicos.',
   email: 'jm_zr@icloud.com',
   github: 'https://github.com/joaorighetto',
-  curriculo: { href: '/curriculo-joao-marcos-righetto.pdf', rotulo: 'Baixar currículo (PDF, 89 KB)' },
+  curriculo: { href: '/curriculo-joao-marcos-righetto.pdf', rotulo: 'Baixar currículo (PDF, 66 KB)' },
 };
 
 export const hero = {
-  overline: 'Python · automação · dados públicos',
-  // &shy;: hífen opcional para "automaticamente" caber em 375 px no corpo display (44 px).
-  title: 'Dados públicos coletados automatica&shy;mente e <mark class="pf-mark">conferidos com a fonte oficial</mark>',
-  lead: 'Construo coletas, automações e sistemas que entregam dado verificado em formato útil.',
+  overline: 'Arquiteto de soluções · processos, automação e IA',
+  title: 'Primeiro o processo. <mark class="pf-mark">Depois a automação.</mark>',
+  lead: 'Trabalhei em obra no Reino Unido, hoje chefio um almoxarifado público e escrevo os sistemas que ele usa. Começo pelo processo: quem pede, quem confere, onde o erro aparece. Depois automatizo, com testes e travas no que não pode falhar.',
 };
 
 export const ferramentas = [
-  'Python', 'Playwright', 'Django', 'PostgreSQL', 'HTMX', 'pytest',
-  'GitHub Actions', 'Google Apps Script', 'QGIS', 'asn1tools',
+  'Python', 'Django', 'PostgreSQL', 'Playwright', 'HTMX', 'n8n',
+  'API do Claude', 'WhatsApp Cloud API', 'MapLibre', 'pytest', 'Docker', 'QGIS',
 ];
 
 export const secoes = {
   projetos: {
     label: 'Projetos',
-    title: 'Projetos com dado <span class="pf-hl">conferido</span>',
-    lead: 'Cada projeto mostra o código, a demonstração quando houver e como o resultado foi conferido.',
+    title: 'Processos diferentes, <span class="pf-hl">o mesmo método</span>',
   },
   resultados: { label: 'Resultados', title: 'Números que você pode <span class="pf-hl">conferir</span>' },
-  metodo: { label: 'Método', title: 'Coletar, conferir e <span class="pf-hl">entregar</span>' },
-  sobre: { label: 'Sobre', title: 'Python a serviço do <span class="pf-hl">dado público</span>' },
-  experiencia: { label: 'Experiência', title: 'Trabalho e <span class="pf-hl">formação</span>' },
+  metodo: { label: 'Método', title: 'Mapear, automatizar e <span class="pf-hl">travar o que não pode falhar</span>' },
+  sobre: { label: 'Sobre', title: 'Da obra ao almoxarifado, <span class="pf-hl">e ao código</span>' },
 };
 
 export const passos: [{ title: string; text: string }, { title: string; text: string }, { title: string; text: string }] = [
-  { title: 'Coletar', text: 'Baixar da fonte oficial de forma automática e retomável.' },
-  { title: 'Conferir', text: 'Comparar com a fonte e com os totais oficiais antes de usar.' },
-  { title: 'Entregar', text: 'Transformar em tabela, mapa ou aviso no formato de quem vai usar.' },
+  { title: 'Mapear o processo', text: 'Acompanho quem faz o trabalho e anoto cada passo, cada exceção e onde o erro aparece. No almoxarifado, o pedido era feito de boca e anotado no papel.' },
+  { title: 'Automatizar o que se repete', text: 'Formulário no lugar do papel, robô no lugar da digitação no ERP, resposta automática no WhatsApp.' },
+  { title: 'Travar o que não pode falhar', text: 'Preço, aceite e estoque oficial têm regra no banco, teste automatizado e conferência com a fonte. Na dúvida, o sistema para e chama uma pessoa.' },
 ];
 
 export const sobre = {
   fotoAlt: 'João Marcos Zuñeda Righetto, retrato',
   paragrafo:
-    'Desenvolvedor Python com foco em coleta automatizada e validação de dados públicos. Chefio o almoxarifado do SAEP, a autarquia de água e esgoto de Pirassununga, onde automatizei a integração entre o sistema de gestão, planilhas e formulários usados no dia a dia. Formado em Análise e Desenvolvimento de Sistemas, com inglês fluente após cerca de cinco anos de trabalho no Reino Unido.',
+    'Trabalhei cerca de cinco anos em canteiros de obras no Reino Unido, operando manipulador telescópico. Hoje chefio o almoxarifado do SAEP, a autarquia de água e esgoto de Pirassununga, e construí o sistema que ele usa todo dia. Sou formado em Análise e Desenvolvimento de Sistemas, trabalhei como desenvolvedor freelancer e falo inglês fluente.',
   itens: [
-    { title: 'Conferência com a fonte oficial', text: 'O dado só é usado depois de comparado com a origem.' },
-    { title: 'Automação que roda no dia a dia', text: 'Rotinas em uso real, não só demonstrações.' },
-    { title: 'Código aberto quando possível', text: 'Repositórios públicos com instruções para rodar.' },
+    { title: 'Segurança', text: 'Quando o sistema não tem certeza, ele para e chama uma pessoa, em vez de arriscar um erro.' },
+    { title: 'Qualidade', text: 'Testes automatizados e conferência com a fonte oficial. O resultado só vale depois de comparado.' },
+    { title: 'Em uso real', text: 'A equipe do SAEP usa um desses sistemas todo dia desde 20/10/2026.' },
     { title: 'Desenvolvimento assistido por IA', text: 'Regras de negócio, testes e revisão sob minha responsabilidade.' },
   ],
 };
 
 export const contato = {
-  title: 'Vamos conversar sobre <span class="pf-hl">dados públicos</span>',
-  text: 'Respondo por e-mail. O código dos projetos está no GitHub.',
+  title: 'Tem um processo que você <span class="pf-hl">quer melhorar</span>?',
+  text: 'Me conte como ele funciona hoje, passo a passo. Respondo por e-mail.',
 };

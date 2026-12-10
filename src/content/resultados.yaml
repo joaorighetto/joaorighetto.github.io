@@ -1,25 +1,33 @@
 # Cards de resultado (ResultCard). Só números reais, que o leitor confere na página do projeto indicado.
 # A grade acompanha a quantidade: 1, 2, 3 (3 colunas) ou 4 (2×2). order define a sequência.
-- id: boletins-conferidos
+- id: lotes-central-almoxarifado
   order: 1
+  label: ERP · Almoxarifado
+  number: "340"
+  text: lotes lançados pelo robô e conferidos no relatório oficial do ERP
+  context: Todos comprovados, entre 06/11 e 04/12/2026.
+  project: central-almoxarifado
+
+- id: verificacoes-pedidos-whatsapp
+  order: 2
+  label: IA · WhatsApp
+  number: "406"
+  text: verificações automáticas das regras de preço, aceite e envio
+  context: 18 suítes, rodadas em 10/12/2026 com dados fictícios.
+  project: pedidos-whatsapp-ia
+
+- id: obras-fnde-relocalizadas
+  order: 3
+  label: Dados públicos · Obras
+  number: "1.227"
+  text: obras que a fonte punha no centro de Curitiba, levadas ao município do nome
+  context: Contagem no banco do Fiscal de Obras em 10/12/2026.
+  project: fiscal-de-obras
+
+- id: boletins-conferidos
+  order: 4
   label: Eleições · TSE
   number: "187"
   text: boletins de urna conferidos byte a byte
   context: Cada arquivo comparado com o do servidor oficial.
   project: boletins-urna-pirassununga-2026
-
-- id: cargos-consolidados
-  order: 2
-  label: Eleições · TSE
-  number: "5"
-  text: cargos consolidados em um único CSV
-  context: Por seção, cargo e opção de voto, com totais conferidos com o resultado oficial.
-  project: boletins-urna-pirassununga-2026
-
-- id: testes-central-almoxarifado
-  order: 3
-  label: Sistemas · Almoxarifado
-  number: "3.219"
-  text: testes automatizados no Central Almoxarifado
-  context: Contados com pytest --collect-only; rodam em MariaDB, como no servidor.
-  project: central-almoxarifado

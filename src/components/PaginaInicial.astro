@@ -1,6 +1,6 @@
 ---
 // Página inicial, na ordem do Design System:
-// Navbar → Hero → ToolsStrip → SectionHeader + FilterChips + ProjectCard → ResultCard → ProcessSteps → About → Timeline → CTABand.
+// Navbar → Hero → ToolsStrip → SectionHeader + FilterChips + ProjectCard → ResultCard → ProcessSteps → About → CTABand.
 // Usada por / e por /categoria/<slug>/ (mesma página com o filtro já aplicado, para quem está sem JavaScript).
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
@@ -14,7 +14,6 @@ import ProcessSteps from './ProcessSteps.astro';
 import ProjectCard from './ProjectCard.astro';
 import ResultCard from './ResultCard.astro';
 import SectionHeader from './SectionHeader.astro';
-import Timeline from './Timeline.astro';
 import ToolsStrip from './ToolsStrip.astro';
 import VerifiedSeal from './VerifiedSeal.astro';
 import foto from '../assets/foto.png';
@@ -27,7 +26,6 @@ const { categoria } = Astro.props;
 
 const projetos = (await getCollection('projetos', ({ data }) => !data.draft)).sort((a, b) => a.data.order - b.data.order);
 const resultados = (await getCollection('resultados')).sort((a, b) => a.data.order - b.data.order);
-const experiencia = (await getCollection('experiencia')).sort((a, b) => a.data.order - b.data.order);
 const disponiveis = categorias.map((c) => c.nome).filter((nome) => projetos.some((p) => p.data.category === nome));
 const destaque = projetos.find((p) => p.data.seal);
 ---
@@ -41,7 +39,7 @@ const destaque = projetos.find((p) => p.data.seal);
     <Button slot="actions" variant="primary" href="#projetos" icon="seta">Ver projetos</Button>
     <Button slot="actions" variant="secondary" href={site.curriculo.href} icon="download" download>{site.curriculo.rotulo}</Button>
     {destaque?.data.seal && (
-      <VerifiedSeal label={destaque.data.seal.label} source={destaque.data.seal.source} href={`/projetos/${destaque.id}/#como-conferi`} />
+      <VerifiedSeal label={destaque.data.seal.label} source={destaque.data.seal.source} href={`/projetos/${destaque.id}/#${destaque.data.seal.anchor}`} />
     )}
   </Hero>
 
@@ -82,13 +80,6 @@ const destaque = projetos.find((p) => p.data.seal);
       <About photo={foto} photoAlt={sobre.fotoAlt} paragraph={sobre.paragrafo} items={sobre.itens}>
         <SectionHeader slot="header" number="03" id="sobre-titulo" class="mb-0!" {...secoes.sobre} />
       </About>
-    </div>
-  </section>
-
-  <section class="pf-section" id="experiencia" aria-labelledby="experiencia-titulo">
-    <div class="pf-wrap">
-      <SectionHeader number="04" id="experiencia-titulo" {...secoes.experiencia} />
-      <Timeline items={experiencia} />
     </div>
   </section>
 
