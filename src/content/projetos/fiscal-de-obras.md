@@ -3,7 +3,7 @@ title: "Fiscal de Obras: obras federais paradas no Paraná"
 category: Dados públicos
 order: 3
 status: Demonstração, não contratado
-summary: Mapa das 6.808 obras federais no Paraná, cruzando três fontes oficiais. Cada número diz a fonte e a data; alerta é indício.
+summary: Mapa das 6.808 obras federais no Paraná, com três fontes oficiais. Cada número diz a fonte e a data; os alertas apontam obras a verificar.
 lead: Feito para um gabinete parlamentar. Mostra as obras federais paradas, atrasadas ou sem início no Paraná, cruzando o Obrasgov.br, o Portal da Transparência e os tribunais de contas, com coleta toda noite.
 verification: cada nota de empenho é buscada no Portal da Transparência e mostrada ao lado do valor do Obrasgov.br; 3.619 de 3.679 achadas em 10/12/2026.
 seal:
@@ -13,7 +13,7 @@ seal:
 limits:
   title: O que falta (10/12/2026)
   items:
-    - Nenhuma obra foi conferida à mão até agora. Os alertas continuam sendo indícios.
+    - Nenhuma obra foi conferida à mão até agora. Os alertas apontam obras a verificar, não irregularidades comprovadas.
     - A coleta roda num Mac. Sem rede no horário, ela falha e o site segue com os últimos dados completos.
     - Nas obras de prefeitura ou estado, o pago é o repasse federal, não o pagamento à empresa.
 tags: [Django, MapLibre, SQLite, htmx]
@@ -32,7 +32,7 @@ video:
   src: /projetos/fiscal-de-obras/fiscal-de-obras.mp4
   size: MP4, 2,9 MB
   captions: /projetos/fiscal-de-obras/fiscal-de-obras.vtt
-  description: "Vídeo de 25 segundos, sem narração, com telas da demonstração pública: indicadores, mapa, selos de fonte e data, um alerta marcado como indício e as páginas dos tribunais de contas e da Itaipu."
+  description: "Vídeo de 25 segundos, sem narração, com telas da demonstração pública: indicadores, mapa, selos de fonte e data, um alerta de obra a verificar e as páginas dos tribunais de contas e da Itaipu."
 ---
 
 ## Problema

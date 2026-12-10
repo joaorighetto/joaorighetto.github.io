@@ -34,7 +34,7 @@ export const secoes = {
 export const passos: [{ title: string; text: string }, { title: string; text: string }, { title: string; text: string }] = [
   { title: 'Mapear o processo', text: 'Acompanho quem faz o trabalho e anoto cada passo, cada exceção e onde o erro aparece. No almoxarifado, o pedido era feito de boca e anotado no papel.' },
   { title: 'Automatizar o que se repete', text: 'Formulário no lugar do papel, robô no lugar da digitação no ERP, resposta automática no WhatsApp.' },
-  { title: 'Travar o que não pode falhar', text: 'Preço, aceite e estoque oficial têm regra no banco, teste automatizado e conferência com a fonte. Na dúvida, o sistema para e chama uma pessoa.' },
+  { title: 'Travar o que não pode falhar', text: 'Preço, aceite e estoque oficial têm regra fixa no sistema, teste automatizado e conferência com a fonte. Na dúvida, o sistema para e chama uma pessoa.' },
 ];
 
 export const sobre = {
