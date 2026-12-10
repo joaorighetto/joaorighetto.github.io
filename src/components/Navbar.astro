@@ -81,6 +81,25 @@ const links: { id: SecaoNav; label: string }[] = [
       if (e.matches) setOpen(false);
     });
 
+    // Na página inicial, marca no menu a seção que está na tela.
+    const secoes = ['projetos', 'metodo', 'sobre']
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => !!el);
+    if (secoes.length) {
+      const links = document.querySelectorAll<HTMLAnchorElement>('.pf-nav__link, .pf-nav__plink');
+      const marcar = (id: string | null) => links.forEach((a) => {
+        if (id && a.hash === `#${id}`) a.setAttribute('aria-current', 'true');
+        else a.removeAttribute('aria-current');
+      });
+      // Uma faixa no meio da tela decide: a seção que passa por ela fica marcada; o topo (hero) limpa a marca.
+      const hero = document.querySelector('.pf-hero');
+      const obs = new IntersectionObserver((entradas) => {
+        for (const e of entradas) if (e.isIntersecting) marcar(e.target === hero ? null : e.target.id);
+      }, { rootMargin: '-45% 0px -50% 0px' });
+      secoes.forEach((s) => obs.observe(s));
+      if (hero) obs.observe(hero);
+    }
+
     // Sombra só depois que a página rola.
     if (sentinela) {
       new IntersectionObserver(([entrada]) => {

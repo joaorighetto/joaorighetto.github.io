@@ -1,6 +1,6 @@
 ---
 // Página inicial, na ordem do Design System:
-// Navbar → Hero → ToolsStrip → SectionHeader + FilterChips + ProjectCard → ResultCard → ProcessSteps → About → CTABand.
+// Navbar → Hero → SectionHeader + FilterChips + ProjectCard → ResultCard → ProcessSteps → About → CTABand.
 // Usada por / e por /categoria/<slug>/ (mesma página com o filtro já aplicado, para quem está sem JavaScript).
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
@@ -14,11 +14,9 @@ import ProcessSteps from './ProcessSteps.astro';
 import ProjectCard from './ProjectCard.astro';
 import ResultCard from './ResultCard.astro';
 import SectionHeader from './SectionHeader.astro';
-import ToolsStrip from './ToolsStrip.astro';
-import VerifiedSeal from './VerifiedSeal.astro';
 import foto from '../assets/foto.png';
 import { categorias, type Categoria } from '../data/categorias';
-import { contato, ferramentas, hero, passos, secoes, site, sobre } from '../data/site';
+import { contato, hero, passos, secoes, site, sobre } from '../data/site';
 
 interface Props { categoria?: Categoria }
 
@@ -26,8 +24,12 @@ const { categoria } = Astro.props;
 
 const projetos = (await getCollection('projetos', ({ data }) => !data.draft)).sort((a, b) => a.data.order - b.data.order);
 const resultados = (await getCollection('resultados')).sort((a, b) => a.data.order - b.data.order);
+// Cada resultado leva à seção do projeto que descreve a conferência: a âncora do selo, ou "Resultado".
+const linkProva = (id: string) => {
+  const p = projetos.find((x) => x.id === id);
+  return `/projetos/${id}/#${p?.data.seal?.anchor ?? 'resultado'}`;
+};
 const disponiveis = categorias.map((c) => c.nome).filter((nome) => projetos.some((p) => p.data.category === nome));
-const destaque = projetos.find((p) => p.data.seal);
 ---
 <Base
   title={categoria ? `Projetos de ${categoria}` : undefined}
@@ -35,19 +37,14 @@ const destaque = projetos.find((p) => p.data.seal);
 >
   <Navbar slot="nav" />
 
-  <Hero overline={hero.overline} title={hero.title} lead={hero.lead}>
+  <Hero title={hero.title} lead={hero.lead} trajeto={hero.trajeto}>
     <Button slot="actions" variant="primary" href="#projetos" icon="seta">Ver projetos</Button>
     <Button slot="actions" variant="secondary" href={site.curriculo.href} icon="download" download>{site.curriculo.rotulo}</Button>
-    {destaque?.data.seal && (
-      <VerifiedSeal label={destaque.data.seal.label} source={destaque.data.seal.source} href={`/projetos/${destaque.id}/#${destaque.data.seal.anchor}`} />
-    )}
   </Hero>
-
-  <ToolsStrip items={ferramentas} />
 
   <section class="pf-section" id="projetos" aria-labelledby="projetos-titulo">
     <div class="pf-wrap">
-      <SectionHeader number="01" id="projetos-titulo" {...secoes.projetos} />
+      <SectionHeader id="projetos-titulo" {...secoes.projetos} />
       <div class="mb-8">
         <FilterChips disponiveis={disponiveis} ativa={categoria} />
       </div>
@@ -62,7 +59,7 @@ const destaque = projetos.find((p) => p.data.seal);
       <div class="pf-wrap">
         <SectionHeader id="resultados-titulo" {...secoes.resultados} />
         <div class:list={['pf-grid', resultados.length === 3 ? 'pf-grid--3' : resultados.length > 1 && 'pf-grid--2', resultados.length === 1 && 'max-w-prose']}>
-          {resultados.map(({ data: r }) => <ResultCard label={r.label} number={r.number} text={r.text} context={r.context} />)}
+          {resultados.map(({ data: r }) => <ResultCard label={r.label} number={r.number} text={r.text} context={r.context} href={linkProva(r.project.id)} />)}
         </div>
       </div>
     </section>
@@ -70,7 +67,7 @@ const destaque = projetos.find((p) => p.data.seal);
 
   <section class="pf-section" id="metodo" aria-labelledby="metodo-titulo">
     <div class="pf-wrap">
-      <SectionHeader number="02" id="metodo-titulo" {...secoes.metodo} />
+      <SectionHeader id="metodo-titulo" {...secoes.metodo} />
       <ProcessSteps steps={passos} />
     </div>
   </section>
@@ -78,10 +75,10 @@ const destaque = projetos.find((p) => p.data.seal);
   <section class="pf-section pf-section--alt" id="sobre" aria-labelledby="sobre-titulo">
     <div class="pf-wrap">
       <About photo={foto} photoAlt={sobre.fotoAlt} paragraph={sobre.paragrafo} items={sobre.itens}>
-        <SectionHeader slot="header" number="03" id="sobre-titulo" class="mb-0!" {...secoes.sobre} />
+        <SectionHeader slot="header" id="sobre-titulo" class="mb-0!" {...secoes.sobre} />
       </About>
     </div>
   </section>
 
-  <CTABand title={contato.title} text={contato.text} email={site.email} github={site.github} />
+  <CTABand title={contato.title} text={contato.text} email={site.email} github={site.github} curriculo={site.curriculo} />
 </Base>
