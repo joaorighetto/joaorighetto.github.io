@@ -16,10 +16,10 @@
   context: Por seção, cargo e opção de voto, com totais conferidos com o resultado oficial.
   project: boletins-urna-pirassununga-2026
 
-- id: relatorios-integrados
+- id: testes-central-almoxarifado
   order: 3
-  label: Saneamento · SAEP
-  number: "4"
-  text: relatórios do sistema de gestão integrados
-  context: Estoque, saídas, entradas e pedidos de compra, executados diariamente há meses.
-  project: integracao-scpi-planilhas
+  label: Sistemas · Almoxarifado
+  number: "3.219"
+  text: testes automatizados no Central Almoxarifado
+  context: Contados com pytest --collect-only; rodam em MariaDB, como no servidor.
+  project: central-almoxarifado

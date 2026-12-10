@@ -1,0 +1,56 @@
+---
+// VideoFrame: vídeo no topo da página de projeto, com a mesma moldura da mídia (borda line, raio lg).
+// Nada é baixado antes do play (preload="none"): o pôster vem otimizado do astro:assets.
+// O texto abaixo diz o que o vídeo mostra, para quem não vai ou não pode assistir.
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  src: string;
+  /** Arquivo em src/assets/projetos/ (o mesmo de media.src). */
+  poster: string;
+  captions: string;
+  size: string;
+  description: string;
+  class?: string;
+}
+
+const { src, poster, captions, size, description, class: className } = Astro.props;
+
+const rasters = import.meta.glob<{ default: ImageMetadata }>('/src/assets/projetos/**/*.{png,jpg,jpeg,webp}', { eager: true });
+const imagem = rasters[`/src/assets/projetos/${poster}`]?.default;
+if (!imagem) throw new Error(`VideoFrame: pôster não encontrado: ${poster}`);
+const posterOtimizado = await getImage({ src: imagem, width: 1280, format: 'webp' });
+const idTexto = 'video-descricao';
+---
+<figure class:list={['pf-video', className]}>
+  <video
+    class="pf-video__player"
+    controls
+    preload="none"
+    playsinline
+    width={imagem.width}
+    height={imagem.height}
+    poster={posterOtimizado.src}
+    aria-describedby={idTexto}
+  >
+    <source src={src} type="video/mp4" />
+    <track kind="captions" src={captions} srclang="pt-BR" label="Português" default />
+  </video>
+  <figcaption class="pf-video__texto">
+    <span id={idTexto}>{description}</span>
+    <a class="pf-video__baixar" href={src} download>Baixar o vídeo ({size})</a>
+  </figcaption>
+</figure>
+
+<style>
+  .pf-video { margin: var(--space-8) 0 0; display: grid; gap: var(--space-3); }
+  .pf-video__player {
+    display: block; width: 100%; height: auto; aspect-ratio: 16 / 9;
+    border: var(--border-width) solid var(--line); border-radius: var(--radius-lg);
+    background: var(--bg-alt);
+  }
+  /* Texto auxiliar no corpo de 14/22 do .pf-card__check; link na cor --link, como no .pf-prose. */
+  .pf-video__texto { max-width: var(--prose-max); color: var(--ink-muted); font-size: 14px; line-height: 22px; }
+  .pf-video__baixar { margin-left: var(--space-1); color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
+</style>

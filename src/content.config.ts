@@ -22,7 +22,14 @@ const projetos = defineCollection({
       /** Como o resultado foi conferido (linha "Como foi conferido" do card). */
       verification: z.string().max(200),
       /** Selo "Conferido": só quando há fonte oficial externa e a página descreve a conferência. */
-      seal: z.object({ label: z.string().max(48), source: z.string().max(24) }).optional(),
+      seal: z
+        .object({
+          label: z.string().max(48),
+          source: z.string().max(24),
+          /** Id do bloco "##" que descreve a conferência (o selo leva até ele). */
+          anchor: z.string().default('como-conferi'),
+        })
+        .optional(),
       /** Bloco "Limites": obrigatório quando há selo. */
       limits: z.object({ title: z.string().max(60), items: z.array(z.string()).min(1) }).optional(),
       /** 2 a 4 tags no card. */
@@ -42,6 +49,19 @@ const projetos = defineCollection({
         src: z.string().optional(),
         alt: z.string(),
       }),
+      /** Vídeo no topo da página do projeto, no lugar da mídia; o pôster é a imagem de `media.src`. */
+      video: z
+        .object({
+          /** Caminho em public/ (ex.: /projetos/<endereco>/video.mp4). */
+          src: z.string().startsWith('/'),
+          /** Formato e tamanho, para o link de download (ex.: "MP4, 1,8 MB"). */
+          size: z.string(),
+          /** Legendas WebVTT em public/. */
+          captions: z.string().startsWith('/'),
+          /** O que o vídeo mostra, em texto: aparece abaixo dele. */
+          description: z.string().max(400),
+        })
+        .optional(),
       /** Mapa ou painel interativo na página do projeto (EmbedFrame). */
       embed: z
         .object({
@@ -60,6 +80,10 @@ const projetos = defineCollection({
     .refine((p) => !p.seal || p.limits, {
       message: 'Projeto com selo precisa do bloco "limits" (ProjectDetail/README).',
       path: ['limits'],
+    })
+    .refine((p) => !p.video || /\.(png|jpe?g|webp)$/i.test(p.media.src ?? ''), {
+      message: 'Projeto com vídeo precisa de uma imagem em media.src (vira o pôster).',
+      path: ['media', 'src'],
     }),
 });
 

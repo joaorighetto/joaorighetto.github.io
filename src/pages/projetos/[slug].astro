@@ -2,6 +2,8 @@
 // Página de projeto: Navbar → ProjectDetail → CTABand. Uma por arquivo em src/content/projetos/.
 import type { GetStaticPaths } from 'astro';
 import { getCollection, render } from 'astro:content';
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import Base from '../../layouts/Base.astro';
 import CTABand from '../../components/CTABand.astro';
 import Navbar from '../../components/Navbar.astro';
@@ -15,8 +17,15 @@ export const getStaticPaths = (async () => {
 
 const { projeto } = Astro.props;
 const { Content } = await render(projeto);
+
+// Prévia do link: a imagem do projeto recortada em 1200×630, quando houver uma raster; senão, o /og.png do site.
+const rasters = import.meta.glob<{ default: ImageMetadata }>('/src/assets/projetos/**/*.{png,jpg,jpeg,webp}', { eager: true });
+const imagem = projeto.data.media.src ? rasters[`/src/assets/projetos/${projeto.data.media.src}`]?.default : undefined;
+const ogImage = imagem
+  ? { src: (await getImage({ src: imagem, width: 1200, height: 630, fit: 'cover', position: 'top', format: 'jpg' })).src, alt: projeto.data.media.alt }
+  : undefined;
 ---
-<Base title={projeto.data.title} description={projeto.data.summary}>
+<Base title={projeto.data.title} description={projeto.data.summary} ogImage={ogImage} ogType="article">
   <Navbar slot="nav" current="projetos" />
   <ProjectDetail projeto={projeto}>
     <Content />
