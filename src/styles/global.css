@@ -3,7 +3,7 @@
 @import "tailwindcss";
 @import "./tokens.css";
 
-/* Não use a variante dark: — as variáveis do tokens.css já trocam de valor por tema. */
+/* Não use a variante dark: as variáveis do tokens.css já trocam de valor por tema. */
 
 /* Cores: só as do sistema. Utilitários bg-bg, text-ink, border-line, bg-accent, text-accent-strong… */
 @theme inline {

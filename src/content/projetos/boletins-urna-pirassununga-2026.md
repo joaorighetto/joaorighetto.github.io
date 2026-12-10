@@ -1,7 +1,7 @@
 ---
 title: Boletins de urna de Pirassununga/SP (1º turno de 2026)
 category: Dados públicos
-order: 1
+order: 5
 summary: Coleta automatizada dos 187 boletins de urna do município no site do TSE, decodificados e consolidados em um único CSV.
 lead: Coleta automatizada dos 187 boletins de urna de Pirassununga no site de resultados do Tribunal Superior Eleitoral (TSE), com os votos de cinco cargos consolidados em um único CSV.
 verification: cada boletim comparado byte a byte com o arquivo do servidor do TSE; totais conferidos com o resultado oficial do município.

@@ -1,7 +1,7 @@
 ---
 title: WMS-Almoxarifado
 category: Sistemas
-order: 3
+order: 6
 status: Em desenvolvimento
 summary: Sistema de materiais, estoque e movimentações com foco em rastreabilidade. Em desenvolvimento, ainda sem uso em produção.
 lead: Sistema de materiais, estoque e movimentações com foco em rastreabilidade, em desenvolvimento e ainda sem uso em produção.
